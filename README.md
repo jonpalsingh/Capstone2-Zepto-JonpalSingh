@@ -1,1 +1,1 @@
-# Capstone1-Zepto-JonpalSingh
+# Capstone2-Zepto-JonpalSingh
