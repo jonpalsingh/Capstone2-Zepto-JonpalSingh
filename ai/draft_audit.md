@@ -71,3 +71,18 @@ FROM wk w
 INNER JOIN base b ON w.category = b.category
 WHERE w.week_no = 96
 ORDER BY w.category;
+
+```
+
+### Before and After
+
+| category | draft uplift | corrected uplift | corrected base_units | corrected diwali_week_units |
+| :--- | :---: | :---: | :---: | :---: |
+| Beverages | 1.12 | 1.17 | 3383 | 3970 |
+| Diyas & Decor | 1.49 | 3.22 | 942 | 3033 |
+| Dry Fruits | 1.64 | 2.27 | 1184 | 2689 |
+| Snacks | 1.36 | 1.85 | 3683 | 6813 |
+| Staples | 1.02 | 1.27 | 4060 | 5162 |
+| Sweets | 1.48 | 2.46 | 1493 | 3670 |
+
+**Why they differ:** The draft divided the Diwali run-up week (a smaller peak) by a baseline that included four festive weeks, so the baseline was too high and the numerator too low. The corrected query compares the true Diwali week with a festive-free baseline, so the uplifts are larger, most for **Diyas & Decor** (3.22 against 1.49).
