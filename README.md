@@ -11,6 +11,7 @@ SKU-level weekly demand forecasting pipeline for a Zepto Mumbai dark-store clust
 - `data/`, `outputs/` — generated and output CSV files
 - `ai/prompt_library.md` (D1, D3), `ai/draft_audit.md` (D2) — AI prompting and SQL audit documentation
 - `docs/decision_memo.md` (E1), `AI_LOG.md` (E4) — category lead decision memo and AI usage log
+- `cold_start.py` — cold-start forecast, Navratri check and intervals (E3)
 
 ## E5. Run Order
 
