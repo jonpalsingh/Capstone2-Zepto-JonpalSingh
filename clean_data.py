@@ -8,31 +8,6 @@ raw = pd.read_csv('data/raw_daily_sales.csv')
 print(raw.shape)
 raw.head(10)
 
-raw.info()
-
-raw.describe()
-
-"""## Before Clean: Find Dictinct SKU IDs , Duplicates Rows ,Units Sold Above 1000"""
-
-# Before cleaning summary
-
-print("BEFORE CLEANING")
-print("--------------------")
-
-print("Total Rows:", len(raw))
-print("Unique SKUs:", raw['sku_id'].nunique())
-
-# Check missing values
-print("\nMissing Values:")
-print(raw.isnull().sum())
-# Units sold above 1000
-print("\nUnits Sold above 1000:")
-print((raw['units_sold'] > 1000).sum())
-# Check duplicate rows
-print("\nDuplicate Rows:", raw.duplicated().sum())
-
-"""## Data Cleaning"""
-
 # Make a copy of raw data
 cleaned = raw.copy()
 
@@ -118,12 +93,6 @@ print("\nUnits Sold above 1000:")
 print((cleaned['units_sold'] > 1000).sum())
 
 print(cleaned.head(10))
-
-cleaned.info()
-
-cleaned.describe()
-
-cleaned['price_inr'].sum()
 
 """## Download clean_daily_sales.csv"""
 
