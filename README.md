@@ -1,6 +1,8 @@
-# Capstone2-Zepto-JonpalSingh
+# SKU-Level Demand-Forecasting Model
 
-SKU-level weekly demand forecasting pipeline for a Zepto Mumbai dark-store cluster across weeks 145–148 (6 Oct to 2 Nov 2025), built using Python (pandas, NumPy) and SQLite. All monetary values are in **INR**. All sales data is synthetic (`generate_data.py`).
+Zepto Mumbai dark-store cluster: SKU-level weekly demand forecast for weeks 145 to 148 (6 Oct to 2 Nov 2025), built with Python (pandas, NumPy) and SQLite. All monetary values are in **INR**. All sales data is synthetic (`generate_data.py`).
+
+Capstone 2 | Applied AI & Data Intelligence, Vishlesan i-hub, IIT Patna | Batch: WE-DA-EN-II-2608
 
 ## Repository Layout
 
