@@ -74,7 +74,7 @@ ORDER BY w.category;
 
 ```
 
-### Before and After
+## 4. Before and After (uplift by category)
 
 | category | draft uplift | corrected uplift | corrected base_units | corrected diwali_week_units |
 | :--- | :---: | :---: | :---: | :---: |
