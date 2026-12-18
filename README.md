@@ -23,6 +23,21 @@ Run from the repository root using relative paths only:
     python run_sql.py sql/02_rank_forecast.sql
     python backtest.py
     python run_sql.py sql/03_cold_start.sql
+    python cold_start.py
+
+## A1: Cleaning Output
+
+| Step / Rule | Rows | Distinct `sku_id` | Notes |
+| :--- | :---: | :---: | :--- |
+| Before any rule | 30374 | 96 | — |
+| **Rule 1:** drop exact duplicates | 30324 | 96 | — |
+| **Rule 2:** strip + uppercase `sku_id` | 30324 | 33 | — |
+| **Rule 3:** `selling_price` -> `price_inr` | 30324 | 33 | — |
+| **Rule 4:** `units_sold > 1000` -> blank | 30324 | 33 | Values blanked by rule 4: **12** |
+| **Rule 5:** other blanks left as blank | 30324 | 33 | Total blank `units_sold`: **254** |
+
+> Saved `data/clean_daily_sales.csv`
+
 
 ## A3. Data-Quality Log
 
