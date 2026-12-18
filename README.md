@@ -23,7 +23,6 @@ Run from the repository root using relative paths only:
     python run_sql.py sql/02_rank_forecast.sql
     python backtest.py
     python run_sql.py sql/03_cold_start.sql
-    python cold_start.py
 
 ## A1: Cleaning Output
 
