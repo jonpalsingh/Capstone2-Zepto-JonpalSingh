@@ -1,15 +1,5 @@
 # Prompt Library
 
-## D1. Prompt for Part B Multiplier Step (R2, R3, R4)
-...
-
----
-
-### File 2: `ai/prompt_library.md` (`D1` + `D3`)
-
-```python
-%%writefile ai/prompt_library.md
-# Prompt Library
 
 ## D1. Prompt for Part B Multiplier Step (R2, R3, R4)
 
@@ -37,7 +27,6 @@ Return:
 2. Output table columns: `category`, `festival_label`, `multiplier`, ordered by `category, festival_label`.
 3. A short list of assumptions used and any rows/SKUs excluded by the 4-week rule.
 
----
 
 ## D3. Reusable Prompt Library Entry
 
