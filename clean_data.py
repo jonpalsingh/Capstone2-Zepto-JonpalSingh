@@ -1,12 +1,8 @@
-
-import numpy as np
 import pandas as pd
 import os
 
 os.makedirs('data', exist_ok=True)
 raw = pd.read_csv('data/raw_daily_sales.csv')
-print(raw.shape)
-raw.head(10)
 
 # Make a copy of raw data
 cleaned = raw.copy()
@@ -93,8 +89,6 @@ print("\nUnits Sold above 1000:")
 print((cleaned['units_sold'] > 1000).sum())
 
 print(cleaned.head(10))
-
-"""## Download clean_daily_sales.csv"""
 
 cleaned.to_csv('data/clean_daily_sales.csv', index=False)
 
