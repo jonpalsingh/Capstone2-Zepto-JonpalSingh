@@ -24,13 +24,13 @@
 ## Part B: Festive-Uplift Forecast
 
 - **Task B1-B2 (`forecast.py` -> `outputs/forecast_next4w.csv`)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** Documented Python functions for R2 (`baseline`), R4 (`festive_multipliers(origin)`), and R5 (`make_forecast(origin)`) using only weeks `<= origin`, with an origin `144` run script.
   - **What I checked:** Ran `forecast.py` in Colab and verified `outputs/forecast_next4w.csv` has `120` rows (`30` SKUs x `4` weeks), week `147` (`2025-10-20`) carries the label `Diwali` (`29,851.7` units, `INR 12,222,899`), and `SKU031`, `SKU032`, `SKU033` are excluded as cold-start SKUs.
   - **What I changed:** Kept only relative paths (`data/`, `outputs/`), docstrings, and `snake_case` naming; checked that no data after `origin` is used.
 
 - **Task B3 (`sql/02_rank_forecast.sql`)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** SQLite query using CTEs, `RANK()` window function, and window `SUM()` to get the top 3 SKUs per category by 4-week INR value and category share.
   - **What I checked:** Ran `run_sql.py sql/02_rank_forecast.sql` and confirmed `18` rows (`6` categories x top `3` SKUs) with consistent INR totals and category share percentages.
   - **What I changed:** Pasted the verified result table into `README.md` under label `B3`.
@@ -38,7 +38,7 @@
 ## Part C: Backtest and Accuracy Bounds
 
 - **Task C1-C3 (`backtest.py` -> `outputs/backtest.csv`)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** Backtest script running `make_forecast` at origins `94`, `113`, and `134`, using the supplied `ape()` helper unchanged, printing C2 MAPE tables, and computing the C3 `mu +- 1.96s` band.
   - **What I checked:** Ran `backtest.py` and verified `outputs/backtest.csv` has `360` rows (`3` origins x `30` SKUs x `4` weeks), overall MAPE is `8.81%` vs `16.22%` for the no-uplift baseline, festive MAPE is `10.39%` vs `28.17%`, non-festive is `7.69%`, `mu = 0.0192`, `s = 0.1115`, coverage is `66.94%` (within 1 s) and `96.94%` (within 2 s), and `96.67%` of backtest actuals lie inside the band (factors `0.8007` to `1.2377`).
   - **What I changed:** Confirmed `lower_units` and `upper_units` were appended to `outputs/forecast_next4w.csv` (`120` rows).
@@ -46,13 +46,13 @@
 ## Part D: AI-Assisted Check
 
 - **Task D1 and D3 (`ai/prompt_library.md`)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** A structured Task / Context / Constraints / Format prompt for the R2-R4 multiplier step, and a reusable prompt-library entry containing the D2 defect checklist.
   - **What I checked:** Confirmed all required D1 items (`use only the columns listed`, `list assumptions instead of guessing`, exact table and column types, `is_festive_week = 0`) and all D3 fields (`Name`, `Use When`, `Inputs` in `{curly brackets}`, `Prompt`, `Check Before Sending`, `Last Updated`).
   - **What I changed:** Removed the Colab `%%writefile` line and extra pasted text from the file, so it contains only D1 and D3, and made sure the D3 checklist has one check for each of the 5 defects proven in D2.
 
 - **Task D2 (`ai/draft_audit.md`)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** SQL audit script to run the supplied AI draft on the raw tables, prove defects with queries and numbers, and build a before-and-after uplift table on the cleaned `weekly_demand`.
   - **What I checked:** Ran the queries and verified all 5 defects: wrong Diwali 2024 week (`week_no = 95` vs `96`), `2,149` raw rows dropped by the `INNER JOIN` (`30,374` -> `28,225`), `4` festive weeks inside the baseline window (`86`, `88`, `92`, `93`), `50` exact duplicates and `12` entry errors (`units_sold > 1,000`), and raw `SUM` vs R1 `7.0 * AVG(units_sold)`. Re-ran the corrected query and checked the uplifts (for example `Diyas & Decor` `1.49` -> `3.22`, `Sweets` `1.48` -> `2.46`).
   - **What I changed:** Added the corrected query, the before-and-after table and the "why they differ" explanation to the file. The explanation wording was drafted with help from Claude; I checked it by running the corrected query on `weekly_demand` and confirming the uplift values in the table.
@@ -60,19 +60,19 @@
 ## Part E: Decision, Extension and Repository
 
 - **Task E1 (`docs/decision_memo.md`)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** A plain-tone decision memo (at most 300 words) for the category lead with the required opening line and four labelled sections (`Headline`, `Context`, `Insight`, `Recommendation`).
   - **What I checked:** Verified every figure against `outputs/forecast_next4w.csv` (`87,707.2` units, `INR 34,970,763`, band `70,224.8` to `108,558.3` units and `INR 28,000,126` to `INR 43,284,519`, peak week `147`, top 5 SKUs) and `outputs/forecast_cold_start.csv` (`INR 4,043,766`, `8,747.7` units, kept separate).
   - **What I changed:** Removed anything that was not backed by a figure, confirmed no dollar signs, no hype words and no links, and added `cause unknown` for unrecorded drivers. Memo length is 279 words.
 
 - **Task E2 and E5 (`README.md` model card and run order)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** The `Model card` section (at most 350 words) with C2/C3 numbers, three drift risks with thresholds, three limitations, and the reproducible run order.
   - **What I checked:** Cross-checked all metrics against script outputs and confirmed all scripts use relative paths only.
   - **What I changed:** Added `cold_start.py` to the run order and the layout list, and kept every file on branch `main`.
 
 - **Task E3 (`sql/03_cold_start.sql`, `cold_start.py`, `outputs/forecast_cold_start.csv`)**
-  - **Tool:** Gemini
+  - **Tool:** ChatGPT
   - **What I asked:** SQL query for SKUs with fewer than 4 non-festive weeks in weeks `133`-`144`, a Python script (`cold_start.py`) for `outputs/forecast_cold_start.csv`, the Navratri weeks `143`-`144` reality check, and `+-1.96 x (SD / sqrt(n))` intervals.
   - **What I checked:** Confirmed `12` rows in `outputs/forecast_cold_start.csv` (`SKU031`-`SKU033` x `4` weeks, `INR 4,043,766`, `8,747.7` units), Navratri APEs (`6.51%` to `21.56%`), and the intervals (`530.68-695.32`, `388.88-622.12`, `244.72-364.28` units).
   - **What I changed:** Saved the Colab code as `cold_start.py` with a docstring, added it to the README run order, and noted that Navratri weeks `143`-`144` are already included in the core multipliers and that with `n = 2` a t-multiplier (`12.71` vs `1.96`) would widen intervals by about 6.5 times.
