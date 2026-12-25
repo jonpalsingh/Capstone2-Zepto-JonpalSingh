@@ -15,4 +15,4 @@ Peak demand falls in **week 147 (Diwali, 20 Oct 2025)** at **29,851.7 units (INR
 - **SKU007 (Cashews 500g, Dry Fruits):** 1,830.2 units, INR 1,894,293
 
 ## Recommendation
-By **10 Oct 2025**, the category lead should issue purchase orders covering the core forecast (**87,707.2 units**) with buffer stock toward the **upper band (108,558.3 units)** for non-perishable Diyas & Decor and Staples, while holding perishable Sweets near the **point forecast to lower band (70,224.8-unit cluster pace)** to limit expiry. Review actual week 145–146 sales against plan before releasing week 147 cold-start reorders.
+By 7 Oct 2025, the category lead should place orders by category for week-by-week delivery: Diyas & Decor 10,313.5 units and Staples 26,247.7 units (upper band); Sweets 8,403.9 units (lower band, against a 10,496.0 point forecast), topping up after week 145 actuals; other categories at point forecast. Assumption: Sweets expire quickly, while Diyas & Decor and Staples can be carried over.
