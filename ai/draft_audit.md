@@ -85,4 +85,4 @@ ORDER BY w.category;
 | Staples | 1.02 | 1.27 | 4060 | 5162 |
 | Sweets | 1.48 | 2.46 | 1493 | 3670 |
 
-**Why they differ:** The draft divided the Diwali run-up week (week 95), which is a smaller peak than Diwali week, by a baseline that still contained four festive weeks (86, 88, 92, 93), so the numerator was too low and the baseline too high. It also used raw data with duplicates, entry errors and `sku_id` values that did not join. The corrected query uses the cleaned `weekly_demand` table and compares the true Diwali week (week 96) with a baseline of non-festive weeks only (week 84 to 95), so the uplifts are larger, most of all for **Diyas & Decor** (3.22 against 1.49).
+**Why they differ:** The draft used the run-up week (95) instead of Diwali week (96), kept four festive weeks in the baseline and read uncleaned rows that lost sales in the SKU join. The corrected uplift is higher in every category; excluding festive weeks lowers the baseline, but cleaning restores dropped sales, so the final baseline is still above the draft's for Beverages, Snacks and Staples.
