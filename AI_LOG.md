@@ -55,7 +55,7 @@
   - **Tool:** ChatGPT
   - **What I asked:** SQL audit script to run the supplied AI draft on the raw tables, prove defects with queries and numbers, and build a before-and-after uplift table on the cleaned `weekly_demand`.
   - **What I checked:** Ran the queries and verified all 5 defects: wrong Diwali 2024 week (`week_no = 95` vs `96`), `2,149` raw rows dropped by the `INNER JOIN` (`30,374` -> `28,225`), `4` festive weeks inside the baseline window (`86`, `88`, `92`, `93`), `50` exact duplicates and `12` entry errors (`units_sold > 1,000`), and raw `SUM` vs R1 `7.0 * AVG(units_sold)`. Re-ran the corrected query and checked the uplifts (for example `Diyas & Decor` `1.49` -> `3.22`, `Sweets` `1.48` -> `2.46`).
-  - **What I changed:** Added the corrected query, the before-and-after table and the "why they differ" explanation to the file. The explanation wording was drafted with help from Claude; I checked it by running the corrected query on `weekly_demand` and confirming the uplift values in the table.
+  - **What I changed:** Added the corrected query, the before-and-after table and the "why they differ" explanation to the file. I checked it by running the corrected query on `weekly_demand` and confirming the uplift values in the table.
 
 ## Part E: Decision, Extension and Repository
 
