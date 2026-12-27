@@ -15,18 +15,6 @@ Capstone 2 | Applied AI & Data Intelligence, Vishlesan i-hub, IIT Patna | Batch:
 - `docs/decision_memo.md` (E1), `AI_LOG.md` (E4) — category lead decision memo and AI usage log
 - `cold_start.py` — cold-start forecast, Navratri check and intervals (E3)
 
-## E5. Run Order
-
-Run from the repository root using relative paths only:
-
-    python generate_data.py
-    python clean_data.py
-    python run_sql.py sql/01_weekly_demand.sql data/weekly_demand.csv
-    python forecast.py
-    python run_sql.py sql/02_rank_forecast.sql
-    python backtest.py
-    python run_sql.py sql/03_cold_start.sql
-    python cold_start.py
 
 ## A1: Cleaning Output
 
@@ -180,3 +168,16 @@ Pasted output from `python backtest.py`:
 
 - **E3(d) Trust & Interval Note (under 80 words):**
   The category lead should treat the `SKU031`–`SKU033` forecasts cautiously because each rests on only `n = 2` non-festive weeks, versus up to 12 weeks for the 30 core SKUs. Their ±1.96 normal intervals (`530.68–695.32`, `388.88–622.12`, and `244.72–364.28` units) understate true uncertainty: with `n = 2`, a t-multiplier (`12.71` rather than `1.96`) would make each interval about **6.5 times wider**, so these intervals are optimistic. Order conservatively and adjust after week 145–146 actuals arrive.
+
+  ## E5. Run Order
+
+Run from the repository root using relative paths only:
+
+    python generate_data.py
+    python clean_data.py
+    python run_sql.py sql/01_weekly_demand.sql data/weekly_demand.csv
+    python forecast.py
+    python run_sql.py sql/02_rank_forecast.sql
+    python backtest.py
+    python run_sql.py sql/03_cold_start.sql
+    python cold_start.py
