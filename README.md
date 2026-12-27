@@ -50,9 +50,16 @@ Capstone 2 | Applied AI & Data Intelligence, Vishlesan i-hub, IIT Patna | Batch:
 
 ### Pasted Output (`generate_data.py` & A2 `weekly_demand.csv`)
 
-    30374 raw rows written
-    weekly_demand.csv shape: (4332 rows, 33 SKUs)
+```
+30374 raw rows written
+weekly_demand.csv shape: (4332 rows, 33 SKUs)
+```
 
+### A2: Weekly Demand Table
+
+Command: `python run_sql.py sql/01_weekly_demand.sql data/weekly_demand.csv`
+
+Result: `data/weekly_demand.csv` has 4,332 rows across 33 SKUs; SKU031 to SKU033 have 4 weeks each.
 ## B2. Origin-144 Forecast Summary
 
 Pasted output from `python forecast.py`:
