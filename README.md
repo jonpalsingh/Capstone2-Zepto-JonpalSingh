@@ -143,7 +143,7 @@ Pasted output from `python backtest.py`:
 - **Overall MAPE (C2):** The festive-uplift model nearly halves overall error compared with the no-uplift baseline (`8.81%` vs `16.22%`).
 - **Festive vs Non-Festive MAPE (C2):** Both models match on non-festive weeks (`7.69%`), while the uplift model cuts festive-week error from `28.17%` to `10.39%`.
 - **Category MAPE (C2):** Every category improves with festive multipliers, with the largest error reductions in Sweets (`22.10%` to `7.92%`) and Diyas & Decor (`20.11%` to `10.07%`).
-- **Accuracy Band (C3):** The relative-error distribution tracks the empirical rule closely (`66.94%` vs `68%`, `96.94%` vs `95%`), and `96.67%` of backtest actuals fall inside the `0.8007`–`1.2377` band, confirming the interval is well-calibrated for ordering decisions.
+- **Accuracy Band (C3):** The relative-error distribution tracks the empirical rule closely (`66.94%` vs `68%`, `96.94%` vs `95%`), and `96.67%` of backtest actuals fall inside the `0.8007`–`1.2377` band, though this coverage is in-sample, so it may be optimistic for weeks 145 to 148.
 
 ## E2. Model Card
 
